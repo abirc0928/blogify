@@ -1,19 +1,34 @@
-import React from 'react'
+import Link from "next/link"
+import { buildQuery } from '@/utils/buildQuery'
 
-const SortingDropdown = ({blogData}) => {
-  
+const SortingDropdown = ({ sortBy, searchParams }) => {
+  const options = [
+    { label: "Latest", value: "latest" },
+    { label: "Oldest", value: "oldest" },
+  ]
+
+  const activeCategory = searchParams?.category ? searchParams.category.split(',') : []
+
   return (
-    <div className="mb-6 flex justify-between items-center">
-      <h2 className="text-2xl font-bold">Articles</h2>
-      <div>
-        <label htmlFor="sort" className="text-sm font-medium text-gray-700 mr-2">Sort by:</label>
-        <select id="sort" name="sort" className="border border-gray-300 text-gray-700 text-sm rounded-lg focus:ring-gray-500 focus:border-gray-500">
-          <option value="latest">Latest</option>
-          <option value="oldest">Oldest</option>
-          <option value="popular">Most Popular</option>
-          <option value="read-time">Shortest Read Time</option>
-        </select>
-      </div>
+    <div className="mb-6 flex items-center gap-4">
+      <span className="text-sm font-medium text-gray-700">Sort by:</span>
+      {options.map((opt) => (
+        <Link
+          key={opt.value}
+          href={buildQuery({
+            activeCategory,
+            sortBy: opt.value,
+            page: searchParams?.page
+          })}
+          className={`px-3 py-1 rounded border ${
+            sortBy === opt.value
+              ? "bg-green-200 font-medium"
+              : "bg-gray-100 hover:bg-gray-200"
+          }`}
+        >
+          {opt.label}
+        </Link>
+      ))}
     </div>
   )
 }

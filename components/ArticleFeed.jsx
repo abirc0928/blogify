@@ -1,13 +1,12 @@
 import { getFirstBlock } from "@/utils/getFirstBlock"
+import { slug } from "@/utils/slug"
+import Link from "next/link"
 
-const ArticleFeed = ({ blogData, activeCategory }) => {
-    const filteredBlogData = activeCategory
-        ? blogData.filter(item => item.category === activeCategory)
-        : blogData
-        
+const ArticleFeed = ({ blogData }) => {
+
     return (
         <>
-            {filteredBlogData.map((item, index) => (
+            {blogData.map((item, index) => (
                 <article
                     key={index}
                     className="mb-10 pb-10 border-b border-gray-200"
@@ -23,8 +22,14 @@ const ArticleFeed = ({ blogData, activeCategory }) => {
                         </span>
                     </div>
 
-                    <h2 className="text-xl font-bold mb-2 hover:underline cursor-pointer">
-                        {item.title}
+                    <h2
+                        className="text-xl font-bold mb-2 hover:underline cursor-pointer"
+                    >
+                        <Link
+                            href={`/blog/${slug(item.title)}`}
+                        >
+                            {item.title}
+                        </Link>
                     </h2>
 
                     <div
