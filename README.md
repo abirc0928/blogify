@@ -23,21 +23,19 @@ All pages are **server-side rendered**, including filtering and sorting logic.
 ---
 
 ## 📂 Project Structure
-
 ├── app
 │ ├── blog
 │ │ └── [slug]
-│ │ └── page.js
-│ ├── page.js
-│ └── layout.js
+│ │ └── page.js # Dynamic blog details page
+│ ├── page.js # Home page
+│ └── layout.js # Root layout
 ├── data
-│ └── data.json
+│ └── data.json # Blog data file
 ├── components
 │ └── (Reusable UI components)
-├── public
-├── styles
-└── README.md
-
+├── public # Public assets
+├── styles # Tailwind CSS styles
+> └── README.md
 
 ---
 
