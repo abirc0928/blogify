@@ -1,4 +1,4 @@
-# Next.js 14 Blog Application (Assignment)
+# Blog Application (BolgiFy)
 
 The main goal of this project is to build a fully functional Next.js 14 blog application that dynamically renders blog content directly from a local data.json file, without using any API or network requests.
 All pages, including the home page and blog details page, are server-side rendered, ensuring fast loading and proper SEO.
