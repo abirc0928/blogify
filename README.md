@@ -7,7 +7,7 @@ All pages are **server-side rendered**, including filtering and sorting logic.
 
 ---
 
-## 🚀 Features
+##  Features
 
 - Built with **Next.js 14** and **Tailwind CSS**
 - No TypeScript used (JavaScript only)
@@ -22,24 +22,27 @@ All pages are **server-side rendered**, including filtering and sorting logic.
 
 ---
 
-## 📂 Project Structure
-> ├── app
-> │ ├── blog
-> │ │ └── [slug]
-> │ │ └── page.js # Dynamic blog details page
-> │ ├── page.js # Home page
-> │ └── layout.js # Root layout
-> ├── data
-> │ └── data.json # Blog data file
-> ├── components
-> │ └── (Reusable UI components)
-> ├── public # Public assets
-> ├── styles # Tailwind CSS styles
-> └── README.md
+## Project Structure
+
+```
+├── app
+│ ├── blog
+│ │ └── [slug]
+│ │ └── page.js # Dynamic blog details page
+│ ├── page.js # Home page
+│ └── layout.js # Root layout
+├── data
+│ └── data.json # Blog data file
+├── components
+│ └── (Reusable UI components)
+├── public # Public assets
+├── styles # Tailwind CSS styles
+└── README.md
+```
 
 ---
 
-## 🏠 Home Page
+## Home Page
 
 - Blogs are loaded from `data.json` and displayed as a list of cards
 - Each blog card shows:
@@ -67,7 +70,7 @@ All pages are **server-side rendered**, including filtering and sorting logic.
 
 ---
 
-## 📝 Blog Details Page
+## Blog Details Page
 
 - Route format:
 /blog/{BLOG-TITLE}
