@@ -4,38 +4,46 @@ import { slug } from '@/utils/slug'
 import Sidebar from '@/components/Sidebar'
 import RecommendedBlog from '@/components/RecommendedBlog'
 import BlogHeader from '@/components/BlogHeader'
+import { notFound } from 'next/navigation'
 
-const detailsPage = ({ params }) => {
-    const blog = data.filter((item) => slug(item.title) === params.slug)
-    const alRecommendedBlogs = data.filter((item) => item.category === blog[0].category)
-    const recommendedBlog = alRecommendedBlogs.filter((item) => item.title != blog[0].title)
+const DetailsPage = ({ params }) => {
+  const blog = data.find((item) => slug(item.title) === params?.slug)
+  
+  if (!blog) {
+    notFound()
+  }
 
-    return (
-        <section className="py-10 border-t border-gray-200">
-            <div className="container mx-auto px-4">
-                <div className="flex flex-col lg:flex-row">
-                    {/* <!-- Articles Feed --> */}
-                    <div className="lg:w-2/3 lg:pr-12">
-                        <div className="container mx-auto px-4 py-8 max-w-4xl">
-                            {/* <!-- Article Header --> */}
-                            <BlogHeader blog={blog}></BlogHeader>
-                            {/* <!-- Article Content --> */}
-                            <div className="article-content"
-                                dangerouslySetInnerHTML={{ __html: (blog[0].description) }}>
-                            </div>
+  const recommendedBlog = data.filter(
+    (item) => item.category === blog.category && item.title !== blog.title
+  )
 
-                            <RecommendedBlog recommendedBlog={recommendedBlog}></RecommendedBlog>
-                        </div>
+  return (
+    <section className="py-10 border-t border-gray-200">
+      <div className="container mx-auto px-4">
+        <div className="flex flex-col lg:flex-row">
+          {/* Articles Feed */}
+          <div className="lg:w-2/3 lg:pr-12">
+            <div className="container mx-auto px-4 py-8 max-w-4xl">
+              {/* Article Header */}
+              <BlogHeader blog={[blog]} />
 
-                    </div>
-                    {/* <!-- Sidebar --> */}
-                    <Sidebar
-                        blogData={data}
-                    ></Sidebar>
-                </div>
+              {/* Article Content */}
+              <div
+                className="article-content"
+                dangerouslySetInnerHTML={{ __html: blog.description }}
+              />
+
+              {/* Recommended Blogs */}
+              <RecommendedBlog recommendedBlog={recommendedBlog} />
             </div>
-        </section>
-    )
+          </div>
+
+          {/* Sidebar */}
+          <Sidebar blogData={data} />
+        </div>
+      </div>
+    </section>
+  )
 }
 
-export default detailsPage
+export default DetailsPage
