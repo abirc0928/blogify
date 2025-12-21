@@ -1,9 +1,19 @@
 # Next.js 14 Blog Application (Assignment)
 
-This project is a blog application built using **Next.js v14 (App Router)** and **Tailwind CSS**.  
-The main goal of this assignment is to convert provided HTML templates into a fully functional Next.js application and render blog content **only from a local `data.json` file**, without using any API or network requests.
+The main goal of this project is to build a fully functional Next.js 14 blog application that dynamically renders blog content directly from a local data.json file, without using any API or network requests.
+All pages, including the home page and blog details page, are server-side rendered, ensuring fast loading and proper SEO.
+The application supports category-based filtering, date sorting, and dynamic routing for individual blogs, with each blog’s description rendered safely using dangerouslySetInnerHTML.
+If a blog URL does not match any entry, the application displays a clear Not Found message.
+Users can select multiple categories at once, and all filtering and sorting are handled on the server side, providing a smooth and consistent experience.
 
 All pages are **server-side rendered**, including filtering and sorting logic.
+
+---
+
+## Live Demo
+
+Check out the live version of the blog application here:  
+[Blogify Live Site](https://blogsite-blogify.netlify.app/blog)
 
 ---
 
