@@ -17,7 +17,8 @@ const Sidebar = ({ blogData, activeCategory = [], searchParams }) => {
     return buildQuery({
       activeCategory: updatedCategories,
       sortBy: searchParams?.sortby || 'latest',
-      page: 1
+      page: 1,
+      basePath: '/blog'
     })
   }
 

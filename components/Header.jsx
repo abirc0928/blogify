@@ -19,7 +19,7 @@ const Header = () => {
 
                 <nav className="hidden md:flex items-center space-x-6">
 
-                    <a href="#" className="bg-black text-white px-4 py-2 rounded-full hover:bg-gray-800 transition-colors">Get started</a>
+                    <Link href="/blog" className="bg-black text-white px-4 py-2 rounded-full hover:bg-gray-800 transition-colors">Get started</Link>
                 </nav>
 
                 <button className="md:hidden">

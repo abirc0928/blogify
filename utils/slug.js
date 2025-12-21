@@ -1,4 +1,9 @@
 export const slug = (title) => {
-    const slug = title.toLowerCase().trim().split(" ").join("-")
-    return slug
+  return title
+    .toLowerCase()
+    .trim()
+    // remove special characters except letters, numbers, and spaces
+    .replace(/[^a-z0-9\s-]/g, "")
+    // replace multiple spaces or hyphens with single hyphen
+    .replace(/[\s-]+/g, "-")
 }

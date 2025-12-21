@@ -1,38 +1,83 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Next.js 14 Blog Application (Assignment)
 
-## Getting Started
+This project is a blog application built using **Next.js v14 (App Router)** and **Tailwind CSS**.  
+The main goal of this assignment is to convert provided HTML templates into a fully functional Next.js application and render blog content **only from a local `data.json` file**, without using any API or network requests.
 
-First, run the development server:
+All pages are **server-side rendered**, including filtering and sorting logic.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+---
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🚀 Features
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+- Built with **Next.js 14** and **Tailwind CSS**
+- No TypeScript used (JavaScript only)
+- Blog data loaded from a local `data.json` file
+- No API calls or external data fetching
+- Fully **server-side rendered** pages
+- Dynamic blog details page using slug generated from blog title
+- Category-based filtering with toggle support
+- Multiple category selection supported
+- Date-based sorting
+- Proper handling of invalid blog URLs (Not Found message)
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+---
 
-## Learn More
+## 📂 Project Structure
 
-To learn more about Next.js, take a look at the following resources:
+├── app
+│ ├── blog
+│ │ └── [slug]
+│ │ └── page.js
+│ ├── page.js
+│ └── layout.js
+├── data
+│ └── data.json
+├── components
+│ └── (Reusable UI components)
+├── public
+├── styles
+└── README.md
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
+---
 
-## Deploy on Vercel
+## 🏠 Home Page
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Blogs are loaded from `data.json` and displayed as a list of cards
+- Each blog card shows:
+  - Title
+  - Date
+  - Category
+- Blogs are rendered using **server-side rendering**
+- If no category is selected, all blogs are shown
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
-"# blogify" 
-"# blogify" 
+### Category Filtering
+
+- Section title: **“Discover more of what matters to you”**
+- Category buttons work as toggles
+- Users can select multiple categories at the same time
+- Clicking an active category again will deactivate it
+- If categories are selected, only matching blogs are displayed
+- Filtering is handled completely on the **server side**
+
+### Sorting
+
+- Blogs can be sorted **only by date**
+- Sorting works together with category filtering
+- If categories are active, only filtered blogs are sorted
+- Sorting logic is handled on the **server side**
+
+---
+
+## 📝 Blog Details Page
+
+- Route format:
+/blog/{BLOG-TITLE}
+
+Example: /blog/how-to-evaluate-machine-learning-models-effectively
+
+- Slug is generated manually from the blog title
+- Blog content is fetched by looping through `data.json`
+- Blog description is rendered using:
+```js
+dangerouslySetInnerHTML
